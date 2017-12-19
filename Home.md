@@ -1,6 +1,6 @@
-# Food Safety Manual Wiki
+# Food Safety Manual
 
-Bienvenido a la documentación del proyecto Espresso. Aquí podrá encontrar información relevante que le permita:
+Bienvenido a la documentación del proyecto FSM. Aquí podrá encontrar información relevante que le permita:
 
 * Comprender el funcionamiento básico interno del proyecto
 * Aprender cómo editar la funcionalidad actual del proyecto o agregar funcionalidad nueva
