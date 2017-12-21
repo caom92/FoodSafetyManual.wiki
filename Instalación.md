@@ -13,16 +13,17 @@ Los requerimientos mínimos para instalar el código fuente del proyecto son:
 Si el código fuente va a instalarse con fines de desarrollo, se deben cumplir además con los siguientes requerimientos:
 
 * NodeJS (NPM)
+* Bower
 * Composer
 * Ionic
 
 ## Para Desarrollo
 
-Después de hacer clonar el código fuente del repositorio Git, abre la consola de comandos y navega a la carpeta `source/client2/` y teclea el comando:
+Después de hacer clonar el código fuente del repositorio Git, abre la consola de comandos, navega a la carpeta inicial del proyecto y teclea el comando:
 
-`npm install`
+`bower install`
 
-Esto instalará todos los paquetes de software requeridos para ejecutar y desarrollar el frontend del sistema, los cuales se instalarán en la carpeta `source/client2/dev/node_modules/`. Después de que se haya terminado el proceso de instalación de NPM, navega a la carpeta principal y ejecuta el comando:
+Esto instalará todos los paquetes de software requeridos para ejecutar y desarrollar el frontend del sistema, los cuales se instalarán en la carpeta `external/`. Después de que se haya terminado el proceso de instalación de Bower, ejecuta el comando:
 
 `composer install`
 
