@@ -16,4 +16,19 @@ En este caso, el sufijo es: `gmp_packing_preop`. Cualquier tabla que no tenga un
 
 ## General
 
-![Diagrama de relaciones](https://drive.google.com/file/d/1Ut2RIa3rWS9G1OUE-KFplagjSwS0vgbi/view?usp=sharing)
+![Diagrama de relación](https://github.com/caom92/FoodSafetyManual/blob/carlos/img-storage/chart1.png?raw=true)
+
+### Users
+
+| Columna | Tipo | Atributos | ¿Nulo? | Valor por defecto |
+|---------|------|-----------|--------|-------------------|
+| id | INT | UNSIGNED AUTO_INCREMENT | No | N/A |
+| is_active | BOOLEAN | | No | N/A |
+| role_id | INT | UNSIGNED | No | N/A |
+| zone_id | INT | UNSIGNED | No | N/A | 
+| employee_num | INT | UNSIGNED | No | N/A |
+| first_name | TINYTEXT | | No | N/A |
+| last_name | TINYTEXT | | No | N/A |
+| login_name | VARCHAR(64) | | No | N/A |
+| login_password | CHAR(60) | | No | N/A |
+| signature_path | TINYTEXT | | Yes | N/A |
