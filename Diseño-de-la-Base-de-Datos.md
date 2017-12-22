@@ -16,4 +16,4 @@ En este caso, el sufijo es: `gmp_packing_preop`. Cualquier tabla que no tenga un
 
 ## General
 
-![Diagrama de relaciones](https://drive.google.com/open?id=1Ut2RIa3rWS9G1OUE-KFplagjSwS0vgbi)
+![Diagrama de relaciones](https://drive.google.com/file/d/1Ut2RIa3rWS9G1OUE-KFplagjSwS0vgbi/view?usp=sharing)
