@@ -107,3 +107,13 @@ Esta tabla describe los privilegios de acceso que tiene cada usuario a las bitá
 | user_id | INT | UNSIGNED | No | N/A | El ID del usuario cuyo privilegio es descrito por este renglón | 
 | log_id | INT | UNSIGNED | No | N/A | El ID de la bitácora cuyo privilegio es descrito por este renglón |
 | privilege_id | INT | UNSIGNED | No | N/A | El ID del privilegio asignado al usuario |
+
+### supervisors_employees
+
+Esta tabla indica los empleados asignados a cada supervisor del sistema.
+
+| Columna | Tipo | Atributos | ¿Nulo? | Valor por defecto | Descripción |
+|---------|------|-----------|--------|-------------------|-------------|
+| id | INT | UNSIGNED AUTO_INCREMENT | No | N/A | El ID de cada renglón de la tabla |
+| supervisor_id | INT | UNSIGNED | No | N/A | El ID del supervisor cuyo empleado en cuestión quedará registrado en éste renglón | 
+| employee_id | INT | UNSIGNED | No | N/A | El ID del empleado que quedará registrado bajo el cargo del supervisor de éste renglón |
