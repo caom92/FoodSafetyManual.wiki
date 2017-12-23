@@ -99,6 +99,8 @@ Esta tabla contiene la información de los privilegios de las bitácoras que pue
 
 ### users_logs_privileges
 
+Esta tabla describe los privilegios de acceso que tiene cada usuario a las bitácoras del sistema. 
+
 | Columna | Tipo | Atributos | ¿Nulo? | Valor por defecto | Descripción |
 |---------|------|-----------|--------|-------------------|-------------|
 | id | INT | UNSIGNED AUTO_INCREMENT | No | N/A | El ID de cada renglón de la tabla |
