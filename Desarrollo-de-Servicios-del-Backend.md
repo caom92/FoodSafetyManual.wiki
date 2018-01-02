@@ -1,4 +1,4 @@
-# Desarrollo en el Backend
+# Servicios del Backend
 
 El siguiente artículo describirá el diseño y funcionamiento del backend del sistema, además de explicar cómo puede expanderse con funcionalidad nueva.
 
@@ -297,9 +297,127 @@ Las reglas de validación que están soportadas actualmente, con sus respectivos
     </tr>
     <tr>
       <td>email</td>
+      <td>Dirección de correo electrónico</td>
+      <td>N/A</td>
       <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>bool</td>
+      <td>Valor booleano</td>
+      <td>N/A</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>datetime</td>
+      <td>Fecha y/u hora</td>
+      <td>format</td>
+      <td>string</td>
+      <td>
+        Cadena que determina el formato en el que se debe presentar la fecha. Este formato sigue las reglas definidas <a href="http://php.net/manual/en/function.date.php">aquí</a>.
+      </td>
+    </tr>
+    <tr>
+      <td>array</td>
+      <td>Arreglo de datos</td>
+      <td>values</td>
+      <td>any</td>
+      <td>
+        El tipo de datos de los elementos. Los elementos pueden tener un tipo de dato simple, pueden ser objetos con varios atributos de tipos heterogéneos, o pueden ser arreglos (observe el ejemplo de a continuación).
+      </td>
     </tr>
   </tbody>
 </table>
 
+A continuación se presenta un ejemplo de cómo se pueden declarar arreglos como argumentos de entrada de un servicio con `requirements_desc`:
+
+```php
+$service = [
+  'requirements_desc' => [
+    // declarando un arreglo de enteros positivos
+    'numbers' => [
+      'type' => 'array',
+      'values' => [
+        'type' => 'int'
+        'min' => 0
+      ]
+    ],
+    // declarando un arreglo de objetos de la bd
+    'objects' => [
+      'type' => 'array',
+      'values' => [
+        'id' => [
+          'type' => 'int',
+          'min' => 0
+        ],
+        'name' => [
+          'type' => 'string',
+          'max_length' => 255
+        ]
+      ]
+    ]
+    // declarando un arreglo bidimensional
+    '2d' => [
+      'type' => 'array',
+      'values' => [
+        'type' => 'array',
+        'values' => [
+          'type' => 'string',
+          'max_length' => 128
+        ]
+      ]
+    ]
+  ],
+  'callback' => /* ... */
+];
+``` 
+
 La validación de los parámetros de entrada se realiza automáticamente **antes** de la ejecución del código del servicio, por lo que uno puede programar el servicio asumiendo que los valores recibidos son correctos y tienen el formato esperado. 
+
+Una vez declarados los argumentos de entrada del servicio, el siguiente paso es declarar el servicio. Los servicios no son más que funciones declaradas en el campo `callback` con la siguiente firma:
+
+| Parámetro | Tipo | Descripción |
+|---------------|-------|-----------------|
+| scope | any | Instancia de `\Slim\App` que contiene los objetos declarados como el primer argumento del constructor de `ServiceProvider`. Por ejemplo, si declaramos `daoFactory`, podremos acceder a esa instancia con: `$scope->daoFactory`. |
+| request | any | Arreglo asociativo que contiene los argumentos de entrada declarados en `requirements_desc`. Por ejemplo, si declaramos un argumento llamado `id`, podemos acceder a él con: `$request['id']`. |
+
+La función del servicio puede utilizar las instancias de `scope` para realizar cualquier proceso que sea necesario. Cualquier cosa retornada con `return` será enviada de vuelta al cliente. Así mismo, cualquier error ocurrido que interrumpa la ejecución del servicio puede retornarse de vuelta al cliente en forma de una excepción. 
+
+### Respuesta enviada al cliente
+
+Todos los servicios retornan un JSON como respuesta al cliente que contiene el siguiente formato: 
+
+<table>
+  <thead>
+    <th>Encabezado</th>
+    <th>Atributo</th>
+    <th>Tipo</th>
+    <th>Descripción</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2">meta</td>
+      <td>return_code</td>
+      <td>int</td>
+      <td>
+        El valor retornado como resultado de la ejecución del servicio. Un valor de 0 indica que el servicio terminó su ejecución con éxito.
+      </td>
+    </tr>
+    <tr>
+      <td>message</td>
+      <td>string</td>
+      <td>
+        Mensaje que explica el significado del valor en return_code.
+      </td>
+    </tr>
+    <tr>
+      <td>data</td>
+      <td>N/A</td>
+      <td></td>
+      <td>El objeto que contiene los datos generados por el servicio.</td>
+    </tr>
+  </tbody>
+</table>
+
+Este objeto JSON se construye automáticamente cuando la ejecución del servicio termina. Cualquier valor retornado con `return` en la función del servicio es colocado en el campo `data`, mientras que cualquier excepción es colocado en `meta`. 
