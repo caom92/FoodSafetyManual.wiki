@@ -21,7 +21,8 @@ use fsm\database\DataBaseTable;
 class Products extends DataBaseTable
 {
   function __construct() {
-    // El constructor de DataBaseTable recibe como entrada el nombre de la tabla que representa
+    // El constructor de DataBaseTable recibe como 
+    // entrada el nombre de la tabla que representa
     parent::__construct('products');
   }
 }
@@ -100,4 +101,5 @@ foreach ($productList as $product) {
 ```
 
 #### fsm\database\DataBaseTable::has
+
 
