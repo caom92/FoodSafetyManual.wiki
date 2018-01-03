@@ -10,7 +10,7 @@ Las interfaces DAOs del sistema fueron programadas utilizando el API de [Medoo](
 
 A continuación se describirán las instrucciones sobre cómo utilizar los DAOs para interactuar con la base de datos y sobre cómo agregar DAOs nuevos.
 
-### DataBaseTable
+### fsm\database\DataBaseTable
 
 Para crear un nuevo DAO, se debe crear una clase que herede de `fsm\database\DataBaseTable`. De esta forma, la clase podrá usar las funciones de Medoo directamente. 
 
